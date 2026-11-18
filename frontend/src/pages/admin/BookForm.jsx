@@ -16,6 +16,8 @@ export default function BookForm({ mode = 'create' }) {
   const [loading, setLoading] = useState(isEdit || isView);
   const [saving, setSaving] = useState(false);
   const [cover, setCover] = useState(null);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [existingPdf, setExistingPdf] = useState(null);
   const [preview, setPreview] = useState(null);
   const [qrCode, setQrCode] = useState(null);
   const [form, setForm] = useState({
@@ -36,6 +38,7 @@ export default function BookForm({ mode = 'create' }) {
           deskripsi: b.deskripsi || '',
         });
         if (b.cover) setPreview(getUploadUrl(b.cover));
+        if (b.file_pdf) setExistingPdf(b.file_pdf);
         if (b.qr_code) setQrCode(b.qr_code);
       }).catch(() => {
         toast.error('Buku tidak ditemukan');
@@ -53,6 +56,7 @@ export default function BookForm({ mode = 'create' }) {
         if (v !== null && v !== undefined && v !== '') fd.append(k, v);
       });
       if (cover) fd.append('cover', cover);
+      if (pdfFile) fd.append('file_pdf', pdfFile);
 
       if (isEdit) {
         await bookApi.update(id, fd);
@@ -145,6 +149,19 @@ export default function BookForm({ mode = 'create' }) {
               )}
               <input type="file" accept="image/*" onChange={handleCover} className="input file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-slate-900 file:text-white hover:file:bg-slate-800 file:cursor-pointer" />
               <p className="text-xs text-dark-400 mt-1">Format: JPG, PNG, WEBP (max 2MB)</p>
+            </div>
+          )}
+          {!isView && (
+            <div className="md:col-span-2">
+              <label className="label">E-Book PDF</label>
+              {existingPdf && <p className="text-xs text-dark-400 mb-2">PDF saat ini: {existingPdf.split('/').pop()}</p>}
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={(e) => setPdfFile(e.target.files[0] || null)}
+                className="input file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-slate-900 file:text-white hover:file:bg-slate-800 file:cursor-pointer"
+              />
+              <p className="text-xs text-dark-400 mt-1">Format: PDF (maksimal 25MB)</p>
             </div>
           )}
         </div>

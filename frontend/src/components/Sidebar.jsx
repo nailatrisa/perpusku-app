@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   LayoutDashboard, BookOpen, Tags, Users, FileText, ListChecks, Database,
-  QrCode, HandCoins, HandHelping, Library, History, IdCard, LogOut, X, Settings, User,
+  QrCode, HandCoins, HandHelping, Library, History, IdCard, LogOut, X, Settings, User, UserCheck,
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -19,6 +19,7 @@ export default function Sidebar({ isOpen, onClose }) {
     admin: [
       { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/admin/books', label: 'Buku', icon: BookOpen },
+      { to: '/pustakawan/presensi', label: 'Presensi Tamu', icon: UserCheck },
       { to: '/admin/categories', label: 'Kategori', icon: Tags },
       { to: '/admin/users', label: 'Anggota', icon: Users },
       { to: '/admin/reports', label: 'Laporan', icon: FileText },
@@ -28,6 +29,7 @@ export default function Sidebar({ isOpen, onClose }) {
     pustakawan: [
       { to: '/pustakawan/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/pustakawan/scan', label: 'Scan QR', icon: QrCode },
+      { to: '/pustakawan/presensi', label: 'Presensi Tamu', icon: UserCheck },
       { to: '/pustakawan/loans', label: 'Peminjaman', icon: HandHelping },
       { to: '/pustakawan/fines', label: 'Denda', icon: HandCoins },
     ],

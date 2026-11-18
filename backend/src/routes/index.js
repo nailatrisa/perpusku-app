@@ -21,10 +21,11 @@ const dashboardController = require('../controllers/dashboardController');
 const reportController = require('../controllers/reportController');
 const activityLogController = require('../controllers/activityLogController');
 const backupController = require('../controllers/backupController');
+const visitController = require('../controllers/visitController');
 
 const { authenticate } = require('../middleware/auth');
 const { authorize } = require('../middleware/role');
-const upload = require('../middleware/upload');
+const uploadBook = require('../middleware/bookUpload');
 
 // ============ PUBLIC ============
 router.post('/auth/register', authController.register);
@@ -45,9 +46,14 @@ router.get('/dashboard/pustakawan', authorize('pustakawan', 'admin'), dashboardC
 router.get('/dashboard/user', authorize('masyarakat'), dashboardController.user);
 
 // BOOKS (WRITE)
-router.post('/books', authorize('admin'), upload.single('cover'), bookController.store);
-router.put('/books/:id', authorize('admin'), upload.single('cover'), bookController.update);
+router.post('/books', authorize('admin'), uploadBook, bookController.store);
+router.put('/books/:id', authorize('admin'), uploadBook, bookController.update);
 router.delete('/books/:id', authorize('admin'), bookController.destroy);
+
+// VISITS
+router.post('/visits/check-in', authorize('pustakawan', 'admin'), visitController.checkIn);
+router.post('/visits/check-out', authorize('pustakawan', 'admin'), visitController.checkOut);
+router.get('/visits', authorize('pustakawan', 'admin'), visitController.index);
 
 // CATEGORIES (WRITE)
 router.post('/categories', authorize('admin'), categoryController.store);

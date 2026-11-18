@@ -23,6 +23,7 @@ import AdminBackups from './pages/admin/Backups';
 
 import PustakawanDashboard from './pages/pustakawan/Dashboard';
 import ScanQR from './pages/pustakawan/ScanQR';
+import Presensi from './pages/pustakawan/Presensi';
 import Loans from './pages/pustakawan/Loans';
 import Fines from './pages/pustakawan/Fines';
 import Persetujuan from './pages/pustakawan/Persetujuan';
@@ -31,6 +32,7 @@ import Pengembalian from './pages/pustakawan/Pengembalian';
 import UserDashboard from './pages/user/Dashboard';
 import Catalog from './pages/user/Catalog';
 import BookDetail from './pages/user/BookDetail';
+import ReadBook from './pages/user/ReadBook';
 import History from './pages/user/History';
 import Card from './pages/user/Card';
 
@@ -78,6 +80,7 @@ export default function App() {
           }>
             <Route path="dashboard" element={<PustakawanDashboard />} />
             <Route path="scan" element={<ScanQR />} />
+            <Route path="presensi" element={<Presensi />} />
             <Route path="persetujuan" element={<Persetujuan />} />
             <Route path="loans" element={<Loans />} />
             <Route path="pengembalian" element={<Pengembalian />} />
@@ -90,6 +93,7 @@ export default function App() {
             <Route path="dashboard" element={<UserDashboard />} />
             <Route path="catalog" element={<Catalog />} />
             <Route path="catalog/:id" element={<BookDetail />} />
+            <Route path="read/:id" element={<ReadBook />} />
             <Route path="history" element={<History />} />
             <Route path="card" element={<Card />} />
           </Route>

@@ -46,7 +46,8 @@ exports.show = async (req, res, next) => {
 exports.store = async (req, res, next) => {
   try {
     const data = req.body;
-    if (req.file) data.cover = `covers/${req.file.filename}`;
+    if (req.files?.cover?.[0]) data.cover = `covers/${req.files.cover[0].filename}`;
+    if (req.files?.file_pdf?.[0]) data.file_pdf = `books/${req.files.file_pdf[0].filename}`;
 
     const stok_total = parseInt(data.stok_total) || 1;
     const [id] = await db('books').insert({
@@ -65,7 +66,8 @@ exports.update = async (req, res, next) => {
   try {
     const { id } = req.params;
     const data = req.body;
-    if (req.file) data.cover = `covers/${req.file.filename}`;
+    if (req.files?.cover?.[0]) data.cover = `covers/${req.files.cover[0].filename}`;
+    if (req.files?.file_pdf?.[0]) data.file_pdf = `books/${req.files.file_pdf[0].filename}`;
 
     const book = await db('books').where({ id }).first();
     if (!book) return res.status(404).json({ success: false, message: 'Buku tidak ditemukan.' });

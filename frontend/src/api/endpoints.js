@@ -24,6 +24,13 @@ export const bookApi = {
   destroy: (id) => api.delete(`/books/${id}`),
 };
 
+// ============ VISITS ============
+export const visitApi = {
+  checkIn: (data) => api.post('/visits/check-in', data),
+  checkOut: (data) => api.post('/visits/check-out', data),
+  list: () => api.get('/visits'),
+};
+
 // ============ CATEGORIES ============
 export const categoryApi = {
   list: () => api.get('/categories'),

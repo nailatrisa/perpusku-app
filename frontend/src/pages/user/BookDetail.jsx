@@ -112,14 +112,21 @@ export default function BookDetail() {
                 </div>
               </div>
 
-              {book.stok_tersedia > 0 ? (
-                <button onClick={handleBorrow} disabled={submitting} className="btn-primary w-full py-3 disabled:opacity-60">
-                  {submitting ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : <HandHelping size={18} />}
-                  {submitting ? 'Memproses...' : 'Ajukan Peminjaman'}
-                </button>
-              ) : (
-                <button disabled className="btn-secondary w-full py-3 cursor-not-allowed">Stok Habis</button>
-              )}
+              <div className="flex flex-col sm:flex-row gap-3">
+                {book.stok_tersedia > 0 ? (
+                  <button onClick={handleBorrow} disabled={submitting} className="btn-primary flex-1 py-3 disabled:opacity-60">
+                    {submitting ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : <HandHelping size={18} />}
+                    {submitting ? 'Memproses...' : 'Ajukan Peminjaman'}
+                  </button>
+                ) : (
+                  <button disabled className="btn-secondary flex-1 py-3 cursor-not-allowed">Stok Habis</button>
+                )}
+                {book.file_pdf && (
+                  <Link to={`/user/read/${book.id}`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white transition hover:bg-emerald-500">
+                    <BookOpen size={18} /> Baca Online
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
