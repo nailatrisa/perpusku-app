@@ -42,13 +42,13 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-[#0f172a] flex items-center justify-center p-4">
-      <div className="w-full max-w-5xl bg-dark-900/60 rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden grid md:grid-cols-2">
         {/* LEFT */}
-        <div className="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-slate-900 to-slate-800 text-white p-10 relative">
-          <BookOpen size={72} className="text-coral-500 mb-4" />
+        <div className="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-[#1E3A8A] to-[#172554] text-white p-10 relative">
+          <BookOpen size={72} className="text-amber-400 mb-4" />
           <h2 className="text-3xl font-bold mb-2">
-            Perpus<span className="text-coral-500">Ku</span>
+            Perpus<span className="text-amber-400">Ku</span>
           </h2>
           <p className="text-center text-blue-100 text-sm max-w-xs">
             Sistem Perpustakaan Digital - Pinjam buku cukup scan QR Code,
@@ -61,16 +61,16 @@ export default function Login() {
 
         {/* RIGHT */}
         <div className="p-8 md:p-10">
-          <h1 className="text-2xl font-bold text-white mb-1">Selamat Datang </h1>
-          <p className="text-sm text-dark-400 mb-6">Login untuk melanjutkan</p>
+          <h1 className="text-2xl font-bold text-[#1E3A8A] mb-1">Selamat Datang </h1>
+          <p className="text-sm text-slate-500 mb-6">Login untuk melanjutkan</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="label">Email</label>
+              <label className="label text-slate-700">Email</label>
               <div className="relative">
                 <Mail
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-500"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
                 />
                 <input
                   type="email"
@@ -78,17 +78,17 @@ export default function Login() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="email@contoh.com"
-                  className="input pl-10"
+                  className="input pl-10 bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 />
               </div>
             </div>
 
             <div>
-              <label className="label">Password</label>
+              <label className="label text-slate-700">Password</label>
               <div className="relative">
                 <Lock
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-500"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
                 />
                 <input
                   type="password"
@@ -96,7 +96,7 @@ export default function Login() {
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   placeholder="--------"
-                  className="input pl-10"
+                  className="input pl-10 bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 />
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3 disabled:opacity-60"
+              className="btn-primary w-full py-3 bg-[#1E3A8A] hover:bg-blue-900 disabled:opacity-60"
             >
               {loading ? (
                 <span className="spinner" style={{ width: 20, height: 20, borderWidth: 2 }} />
@@ -116,16 +116,16 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="text-sm text-center text-dark-300 mt-6">
+          <p className="text-sm text-center text-slate-600 mt-6">
             Belum punya akun?{' '}
-            <Link to="/register" className="text-slate-900 font-semibold hover:underline">
+            <Link to="/register" className="text-[#1E3A8A] font-semibold hover:underline">
               Daftar sekarang
             </Link>
           </p>
 
           {/* DEMO CREDENTIALS */}
-          <div className="mt-6 p-3 bg-dark-900/40 rounded-lg text-xs text-dark-400 space-y-2">
-            <p className="font-semibold text-dark-200">Demo Login (klik untuk isi otomatis):</p>
+          <div className="mt-6 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-500 space-y-2">
+            <p className="font-semibold text-slate-700">Demo Login (klik untuk isi otomatis):</p>
             <div className="flex gap-2 flex-wrap">
               <button
                 type="button"

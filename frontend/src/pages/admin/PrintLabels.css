@@ -1,0 +1,73 @@
+.print-labels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 52mm;
+  gap: 2mm;
+}
+
+.print-label {
+  min-width: 0;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.print-label-qr {
+  width: 28mm;
+  height: 28mm;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-controls {
+    display: none !important;
+  }
+
+  .print-sheet {
+    width: 194mm;
+    height: 281mm;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-labels-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 52mm);
+    grid-auto-rows: 52mm;
+    gap: 2mm;
+  }
+
+  .print-label {
+    border: 0.25mm solid #bbb !important;
+    border-radius: 0;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 2mm !important;
+  }
+
+  .print-label-title,
+  .print-label-code {
+    color: #000 !important;
+  }
+}

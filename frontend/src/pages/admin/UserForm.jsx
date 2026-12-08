@@ -70,14 +70,14 @@ export default function UserForm({ mode = 'create' }) {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate('/admin/users')} className="w-9 h-9 flex items-center justify-center rounded-lg bg-dark-800 hover:bg-gray-200">
+        <button onClick={() => navigate('/admin/users')} className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-slate-900">
             {isView ? 'Detail User' : isEdit ? 'Edit User' : 'Tambah User'}
           </h2>
-          <p className="text-sm text-dark-400">
+          <p className="text-sm text-slate-600">
             {isView ? 'Informasi lengkap user' : isEdit ? userData?.name : 'Buat akun baru'}
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function UserForm({ mode = 'create' }) {
 
       {isView && userData ? (
         <>
-          <div className="card overflow-hidden">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden text-slate-800">
             <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-6 text-white">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-2xl font-bold">
@@ -101,41 +101,41 @@ export default function UserForm({ mode = 'create' }) {
               </div>
             </div>
 
-            <div className="p-6 grid md:grid-cols-2 gap-6">
+            <div className="p-6 grid md:grid-cols-2 gap-6 text-slate-800">
               <div>
-                <p className="text-xs text-dark-400 uppercase">NIK</p>
+                <p className="text-xs text-slate-500 uppercase">NIK</p>
                 <p className="font-mono font-semibold">{userData.nik || '-'}</p>
               </div>
               <div>
-                <p className="text-xs text-dark-400 uppercase">No. Kartu</p>
+                <p className="text-xs text-slate-500 uppercase">No. Kartu</p>
                 <p className="font-mono font-semibold">{userData.no_kartu_anggota || '-'}</p>
               </div>
               <div>
-                <p className="text-xs text-dark-400 uppercase">No. Telepon</p>
+                <p className="text-xs text-slate-500 uppercase">No. Telepon</p>
                 <p className="font-semibold">{userData.no_telepon || '-'}</p>
               </div>
               <div>
-                <p className="text-xs text-dark-400 uppercase">Status</p>
+                <p className="text-xs text-slate-500 uppercase">Status</p>
                 <p className={`font-semibold ${userData.status === 'aktif' ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {userData.status}
                 </p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-xs text-dark-400 uppercase">Alamat</p>
+                <p className="text-xs text-slate-500 uppercase">Alamat</p>
                 <p>{userData.alamat || '-'}</p>
               </div>
             </div>
           </div>
 
           {userData.qr_code && (
-            <div className="card p-6 text-center">
-              <h3 className="font-bold text-white mb-3 flex items-center justify-center gap-2">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 text-center">
+              <h3 className="font-bold text-slate-900 mb-3 flex items-center justify-center gap-2">
                 <QrCode size={18} /> QR Code Anggota
               </h3>
-              <div className="bg-dark-900/60 p-3 rounded-lg inline-block shadow">
+              <div className="bg-white border border-slate-200 p-3 rounded-lg inline-block shadow-sm">
                 <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(userData.qr_code)}`} alt="QR" className="w-40 h-40" />
               </div>
-              <p className="text-xs font-mono text-dark-400 mt-2">{userData.qr_code}</p>
+              <p className="text-xs font-mono text-slate-600 mt-2">{userData.qr_code}</p>
             </div>
           )}
 
@@ -147,19 +147,19 @@ export default function UserForm({ mode = 'create' }) {
           </div>
         </>
       ) : (
-        <form onSubmit={handleSubmit} className="card p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-5 text-slate-800">
           <div className="grid md:grid-cols-2 gap-5">
             <div>
-              <label className="label">Nama Lengkap *</label>
-              <input type="text" required value={form.name} onChange={(e) => update('name', e.target.value)} className="input" />
+              <label className="label text-slate-700">Nama Lengkap *</label>
+              <input type="text" required value={form.name} onChange={(e) => update('name', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
             <div>
-              <label className="label">Email *</label>
-              <input type="email" required value={form.email} onChange={(e) => update('email', e.target.value)} className="input" />
+              <label className="label text-slate-700">Email *</label>
+              <input type="email" required value={form.email} onChange={(e) => update('email', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
             <div>
-              <label className="label">Role *</label>
-              <select required value={form.role} onChange={(e) => update('role', e.target.value)} className="input">
+              <label className="label text-slate-700">Role *</label>
+              <select required value={form.role} onChange={(e) => update('role', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]">
                 <option value="masyarakat">Masyarakat</option>
                 <option value="pustakawan">Pustakawan</option>
                 <option value="admin">Admin</option>
@@ -167,32 +167,32 @@ export default function UserForm({ mode = 'create' }) {
             </div>
             {isEdit && (
               <div>
-                <label className="label">Status</label>
-                <select value={form.status} onChange={(e) => update('status', e.target.value)} className="input">
+                <label className="label text-slate-700">Status</label>
+                <select value={form.status} onChange={(e) => update('status', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]">
                   <option value="aktif">Aktif</option>
                   <option value="nonaktif">Nonaktif</option>
                 </select>
               </div>
             )}
             <div>
-              <label className="label">NIK (16 digit)</label>
-              <input type="text" maxLength={16} value={form.nik} onChange={(e) => update('nik', e.target.value)} className="input" />
+              <label className="label text-slate-700">NIK (16 digit)</label>
+              <input type="text" maxLength={16} value={form.nik} onChange={(e) => update('nik', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
             <div>
-              <label className="label">No. Telepon</label>
-              <input type="text" value={form.no_telepon} onChange={(e) => update('no_telepon', e.target.value)} className="input" />
+              <label className="label text-slate-700">No. Telepon</label>
+              <input type="text" value={form.no_telepon} onChange={(e) => update('no_telepon', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
             <div className="md:col-span-2">
-              <label className="label">Alamat</label>
-              <textarea rows={2} value={form.alamat} onChange={(e) => update('alamat', e.target.value)} className="input" />
+              <label className="label text-slate-700">Alamat</label>
+              <textarea rows={2} value={form.alamat} onChange={(e) => update('alamat', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
             <div>
-              <label className="label">{isEdit ? 'Password Baru (opsional)' : 'Password *'}</label>
-              <input type="password" required={!isEdit} minLength={6} value={form.password} onChange={(e) => update('password', e.target.value)} className="input" placeholder={isEdit ? 'Kosongkan jika tidak ganti' : 'Min. 6 karakter'} />
+              <label className="label text-slate-700">{isEdit ? 'Password Baru (opsional)' : 'Password *'}</label>
+              <input type="password" required={!isEdit} minLength={6} value={form.password} onChange={(e) => update('password', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" placeholder={isEdit ? 'Kosongkan jika tidak ganti' : 'Min. 6 karakter'} />
             </div>
             <div>
-              <label className="label">Konfirmasi Password</label>
-              <input type="password" required={!isEdit} value={form.password_confirmation} onChange={(e) => update('password_confirmation', e.target.value)} className="input" />
+              <label className="label text-slate-700">Konfirmasi Password</label>
+              <input type="password" required={!isEdit} value={form.password_confirmation} onChange={(e) => update('password_confirmation', e.target.value)} className="input bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#1E3A8A]" />
             </div>
           </div>
 

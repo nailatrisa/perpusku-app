@@ -22,7 +22,7 @@ export default function AdminDashboard() {
   }, []);
 
   if (loading) return <Loading text="Memuat dashboard..." />;
-  if (!data) return <p className="text-center text-dark-500">Data tidak tersedia</p>;
+  if (!data) return <p className="text-center text-slate-500">Data tidak tersedia</p>;
 
   const { stats, chart, stok_menipis, recent_loans, top_books } = data;
 
@@ -63,7 +63,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-primary-700 via-primary-600 to-primary-800 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#1E3A8A] via-[#1E3A8A] to-[#172554] rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
         <div className="relative">
           <h2 className="text-2xl lg:text-3xl font-bold flex items-center gap-2 font-display">
@@ -76,40 +76,40 @@ export default function AdminDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
-          <div key={c.label} className="card p-5 hover:border-primary-500/40 transition">
+          <div key={c.label} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 hover:border-blue-300 transition">
             <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.grad} text-white flex items-center justify-center mb-3 shadow-lg`}>
               <c.icon size={20} />
             </div>
-            <p className="text-xs text-dark-400 uppercase tracking-wide font-semibold">{c.label}</p>
-            <p className="text-2xl font-bold text-white mt-1">{c.val}</p>
+            <p className="text-xs text-slate-500 uppercase tracking-wide font-semibold">{c.label}</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{c.val}</p>
           </div>
         ))}
       </div>
 
       {/* Chart + Stok */}
       <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 card p-5">
-          <h3 className="font-bold text-white mb-4 flex items-center gap-2">
-            <TrendingUp size={18} className="text-primary-400" /> Peminjaman 7 Hari Terakhir
+        <div className="lg:col-span-2 bg-white border border-slate-200 shadow-sm rounded-xl p-5">
+          <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <TrendingUp size={18} className="text-[#1E3A8A]" /> Peminjaman 7 Hari Terakhir
           </h3>
           <Line data={chartData} options={chartOptions} />
         </div>
 
-        <div className="card p-5">
-          <h3 className="font-bold text-white mb-4 flex items-center gap-2">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5">
+          <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
             <AlertTriangle size={18} className="text-amber-500" /> Stok Menipis
           </h3>
           <div className="space-y-3">
             {stok_menipis.length === 0 ? (
-              <p className="text-sm text-dark-500 text-center py-4">Semua stok aman 👍</p>
+              <p className="text-sm text-slate-500 text-center py-4">Semua stok aman 👍</p>
             ) : stok_menipis.map((b) => (
               <div key={b.id} className="flex items-center gap-3">
-                <div className="w-10 h-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white flex-shrink-0 overflow-hidden">
+                <div className="w-10 h-12 rounded-lg bg-gradient-to-br from-[#1E3A8A] to-blue-900 flex items-center justify-center text-white flex-shrink-0 overflow-hidden">
                   {b.cover ? <img src={getUploadUrl(b.cover)} onError={handleBookCoverError} alt="" className="w-full h-full object-cover" /> : <BookOpen size={16} />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-white truncate">{b.judul}</p>
-                  <p className="text-xs text-dark-400 truncate">{b.penulis}</p>
+                  <p className="text-xs font-semibold text-slate-900 truncate">{b.judul}</p>
+                  <p className="text-xs text-slate-500 truncate">{b.penulis}</p>
                 </div>
                 <span className="badge bg-rose-500/15 text-rose-400">{b.stok_tersedia}</span>
               </div>
@@ -120,44 +120,44 @@ export default function AdminDashboard() {
 
       {/* Recent + Top */}
       <div className="grid lg:grid-cols-2 gap-4">
-        <div className="card p-5">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-white">📖 Peminjaman Terbaru</h3>
-            <Link to="/admin/books" className="text-xs text-primary-400 hover:text-primary-300 font-semibold flex items-center gap-1">Lihat <ChevronRight size={12} /></Link>
+            <h3 className="font-bold text-slate-900">📖 Peminjaman Terbaru</h3>
+            <Link to="/admin/books" className="text-xs text-[#1E3A8A] hover:text-blue-800 font-semibold flex items-center gap-1">Lihat <ChevronRight size={12} /></Link>
           </div>
           <div className="space-y-3">
             {recent_loans.length === 0 ? (
-              <p className="text-sm text-dark-500 text-center py-4">Belum ada peminjaman</p>
+              <p className="text-sm text-slate-500 text-center py-4">Belum ada peminjaman</p>
             ) : recent_loans.map((l) => (
-              <div key={l.id} className="flex items-center gap-3 pb-3 border-b border-dark-800 last:border-0">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+              <div key={l.id} className="flex items-center gap-3 pb-3 border-b border-slate-200 last:border-0">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1E3A8A] to-blue-900 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
                   {getInitials(l.user_name)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-white truncate">{l.user_name}</p>
-                  <p className="text-xs text-dark-400 truncate">{l.book_judul}</p>
+                  <p className="text-xs font-semibold text-slate-900 truncate">{l.user_name}</p>
+                  <p className="text-xs text-slate-500 truncate">{l.book_judul}</p>
                 </div>
-                <span className="text-xs text-dark-500">{formatDateTime(l.created_at)}</span>
+                <span className="text-xs text-slate-500">{formatDateTime(l.created_at)}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="card p-5">
-          <h3 className="font-bold text-white mb-4 flex items-center gap-2">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5">
+          <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
             <Flame size={18} className="text-rose-500" /> Buku Terpopuler
           </h3>
           <div className="space-y-3">
             {top_books.map((b, i) => (
-              <div key={b.id} className="flex items-center gap-3 pb-3 border-b border-dark-800 last:border-0">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+              <div key={b.id} className="flex items-center gap-3 pb-3 border-b border-slate-200 last:border-0">
+                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#1E3A8A] to-blue-900 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
                   {i + 1}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-white truncate">{b.judul}</p>
-                  <p className="text-xs text-dark-400">{b.penulis}</p>
+                  <p className="text-xs font-semibold text-slate-900 truncate">{b.judul}</p>
+                  <p className="text-xs text-slate-500">{b.penulis}</p>
                 </div>
-                <span className="text-xs text-primary-400 font-bold">{b.loans_count}x</span>
+                <span className="text-xs text-[#1E3A8A] font-bold">{b.loans_count}x</span>
               </div>
             ))}
           </div>

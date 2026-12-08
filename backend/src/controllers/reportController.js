@@ -1,4 +1,5 @@
 const db = require('../config/database');
+const ExcelJS = require('exceljs');
 
 // ============ LAPORAN PEMINJAMAN ============
 exports.loans = async (req, res, next) => {
@@ -50,6 +51,58 @@ exports.books = async (req, res, next) => {
       data: books,
       summary: { total, total_stok, total_tersedia },
     });
+  } catch (err) { next(err); }
+};
+
+exports.exportBooks = async (req, res, next) => {
+  try {
+    const books = await db('books')
+      .join('categories', 'books.category_id', 'categories.id')
+      .select(
+        'books.id',
+        'books.category_id',
+        'books.judul',
+        'books.penulis',
+        'books.penerbit',
+        'books.tahun_terbit',
+        'books.isbn',
+        'books.stok_total',
+        'books.stok_tersedia',
+        'categories.nama_kategori as kategori',
+        'books.deskripsi',
+        'books.lokasi_rak',
+        'books.qr_code',
+        'books.status_kondisi',
+      )
+      .orderBy('books.judul');
+
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Buku');
+    worksheet.columns = [
+      { header: 'ID', key: 'id', width: 10 },
+      { header: 'Category ID', key: 'category_id', width: 14 },
+      { header: 'Judul', key: 'judul', width: 32 },
+      { header: 'Penulis', key: 'penulis', width: 24 },
+      { header: 'Penerbit', key: 'penerbit', width: 24 },
+      { header: 'Tahun Terbit', key: 'tahun_terbit', width: 14 },
+      { header: 'ISBN', key: 'isbn', width: 20 },
+      { header: 'Stok Total', key: 'stok_total', width: 12 },
+      { header: 'Stok Tersedia', key: 'stok_tersedia', width: 15 },
+      { header: 'Kategori', key: 'kategori', width: 24 },
+      { header: 'Deskripsi', key: 'deskripsi', width: 40 },
+      { header: 'Lokasi Rak', key: 'lokasi_rak', width: 16 },
+      { header: 'QR Code', key: 'qr_code', width: 24 },
+      { header: 'Status Kondisi', key: 'status_kondisi', width: 18 },
+    ];
+    worksheet.addRows(books);
+    worksheet.getRow(1).font = { bold: true };
+    worksheet.views = [{ state: 'frozen', ySplit: 1 }];
+    worksheet.autoFilter = { from: 'A1', to: 'N1' };
+
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', 'attachment; filename="perpusku-books.xlsx"');
+    await workbook.xlsx.write(res);
+    res.end();
   } catch (err) { next(err); }
 };
 

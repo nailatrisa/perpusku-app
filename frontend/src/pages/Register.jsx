@@ -39,101 +39,101 @@ export default function Register() {
   const update = (key, val) => setForm({ ...form, [key]: val });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-dark-950 via-dark-900 to-primary-950 flex items-center justify-center p-4 py-8">
-      <div className="w-full max-w-lg bg-dark-900/60 backdrop-blur border border-dark-800 rounded-3xl shadow-2xl p-8">
-        <Link to="/" className="inline-flex items-center gap-1 text-xs text-dark-400 hover:text-primary-400 mb-5 transition">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-slate-100 flex items-center justify-center p-4 py-8">
+      <div className="w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-xl p-8">
+        <Link to="/" className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-[#1E3A8A] mb-5 transition">
           <ArrowLeft size={14} /> Kembali ke Beranda
         </Link>
 
         <div className="text-center mb-6">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center mb-3 shadow-violet">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#1E3A8A] flex items-center justify-center mb-3 shadow-md">
             <BookOpen size={32} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white font-display">Daftar Akun Anggota</h1>
-          <p className="text-sm text-dark-400">Gratis, cukup isi data diri Anda</p>
+          <h1 className="text-2xl font-bold text-[#1E3A8A] font-display">Daftar Akun Anggota</h1>
+          <p className="text-sm text-slate-500">Gratis, cukup isi data diri Anda</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="label">Nama Lengkap *</label>
+            <label className="label text-slate-700">Nama Lengkap *</label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => update('name', e.target.value)}
-              className="input"
+              className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
               placeholder="Nama lengkap Anda"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Email *</label>
+              <label className="label text-slate-700">Email *</label>
               <input
                 type="email"
                 required
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
-                className="input"
+                className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 placeholder="email@contoh.com"
               />
             </div>
             <div>
-              <label className="label">NIK (16 digit)</label>
+              <label className="label text-slate-700">NIK (16 digit)</label>
               <input
                 type="text"
                 maxLength={16}
                 value={form.nik}
                 onChange={(e) => update('nik', e.target.value)}
-                className="input"
+                className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 placeholder="3201xxxxxxxxxx"
               />
             </div>
           </div>
 
           <div>
-            <label className="label">No. Telepon</label>
+            <label className="label text-slate-700">No. Telepon</label>
             <input
               type="text"
               value={form.no_telepon}
               onChange={(e) => update('no_telepon', e.target.value)}
-              className="input"
+              className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
               placeholder="08xxxxxxxxxx"
             />
           </div>
 
           <div>
-            <label className="label">Alamat</label>
+            <label className="label text-slate-700">Alamat</label>
             <textarea
               rows={2}
               value={form.alamat}
               onChange={(e) => update('alamat', e.target.value)}
-              className="input"
+              className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
               placeholder="Alamat lengkap"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Password *</label>
+              <label className="label text-slate-700">Password *</label>
               <input
                 type="password"
                 required
                 minLength={6}
                 value={form.password}
                 onChange={(e) => update('password', e.target.value)}
-                className="input"
+                className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 placeholder="Min. 6 karakter"
               />
             </div>
             <div>
-              <label className="label">Konfirmasi *</label>
+              <label className="label text-slate-700">Konfirmasi *</label>
               <input
                 type="password"
                 required
                 value={form.password_confirmation}
                 onChange={(e) => update('password_confirmation', e.target.value)}
-                className="input"
+                className="input bg-slate-50 text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-blue-900"
                 placeholder="Ulangi password"
               />
             </div>
@@ -142,7 +142,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full py-3 disabled:opacity-60"
+            className="btn-primary w-full py-3 bg-[#1E3A8A] hover:bg-blue-900 disabled:opacity-60"
           >
             {loading ? (
               <span className="spinner" style={{ width: 20, height: 20, borderWidth: 2 }} />
@@ -154,9 +154,9 @@ export default function Register() {
           </button>
         </form>
 
-        <p className="text-sm text-center text-dark-400 mt-4">
+        <p className="text-sm text-center text-slate-500 mt-4">
           Sudah punya akun?{' '}
-          <Link to="/login" className="text-primary-400 font-semibold hover:text-primary-300 transition">
+          <Link to="/login" className="text-[#1E3A8A] font-semibold hover:text-blue-800 transition">
             Login
           </Link>
         </p>

@@ -106,7 +106,7 @@ export default function Presensi() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="bg-gradient-to-r from-slate-900 to-violet-950 rounded-2xl p-6 text-white shadow-lg">
+      <div className="bg-[#1E3A8A] rounded-2xl p-6 text-white shadow-lg">
         <h2 className="text-2xl font-bold flex items-center gap-2">
           <UserCheck size={26} /> Presensi Pengunjung
         </h2>
@@ -114,41 +114,41 @@ export default function Presensi() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <section className="card p-5">
+        <section className="bg-white shadow-sm border border-slate-200 rounded-xl p-5 text-slate-800">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-bold text-white flex items-center gap-2">
-              <Camera size={18} className="text-violet-400" /> Kamera
+            <h3 className="font-bold text-slate-900 flex items-center gap-2">
+              <Camera size={18} className="text-[#1E3A8A]" /> Kamera
             </h3>
-            <button onClick={scanning ? stopScanner : startScanner} className={`btn ${scanning ? 'btn-danger' : 'btn-primary'} text-xs`}>
+            <button onClick={scanning ? stopScanner : startScanner} className={`btn ${scanning ? 'btn-danger' : 'btn-primary bg-[#1E3A8A] hover:bg-blue-900 text-white'} text-xs`}>
               <Power size={14} /> {scanning ? 'Matikan' : 'Nyalakan'}
             </button>
           </div>
           <div id="presensi-qr-reader" className="rounded-lg overflow-hidden bg-black" style={{ minHeight: 300 }} />
           <form onSubmit={handleManual} className="mt-4 pt-4 border-t">
-            <label htmlFor="presensi-manual-code" className="text-xs text-dark-400 font-semibold mb-2 block">Atau input kode anggota:</label>
+            <label htmlFor="presensi-manual-code" className="text-xs text-slate-600 font-semibold mb-2 block">Atau input kode anggota:</label>
             <div className="flex gap-2">
               <input
                 id="presensi-manual-code"
                 value={manualCode}
                 onChange={(event) => setManualCode(event.target.value)}
                 placeholder="QR / nomor kartu"
-                className="input flex-1 text-sm"
+                className="input flex-1 text-sm bg-slate-50 border-slate-300 text-slate-900 focus:ring-2 focus:ring-blue-900"
               />
-              <button type="submit" disabled={processing} className="btn-primary text-xs disabled:opacity-60">
+              <button type="submit" disabled={processing} className="btn-primary bg-[#1E3A8A] hover:bg-blue-900 text-white text-xs disabled:opacity-60">
                 {processing ? 'Memproses...' : 'Kirim'}
               </button>
             </div>
           </form>
         </section>
 
-        <section className="card p-5">
+        <section className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 text-slate-800">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-white flex items-center gap-2"><QrCode size={18} /> Pengunjung Hari Ini</h3>
-            <span className="text-xs text-dark-400">{visits.length} pengunjung</span>
+            <h3 className="font-bold text-slate-900 flex items-center gap-2"><QrCode size={18} /> Pengunjung Hari Ini</h3>
+            <span className="text-xs text-slate-500">{visits.length} pengunjung</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="text-xs uppercase text-dark-400 border-b border-dark-700">
+              <thead className="bg-slate-100 text-xs uppercase text-slate-600 border-b border-slate-200">
                 <tr>
                   <th className="py-3 pr-3">Nama</th>
                   <th className="py-3 px-3">Jam Masuk</th>
@@ -156,17 +156,17 @@ export default function Presensi() {
                   <th className="py-3 pl-3">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-dark-800">
+              <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
                 {visits.map((visit) => (
-                  <tr key={visit.id}>
-                    <td className="py-3 pr-3 font-medium text-white">{visit.user_name}</td>
-                    <td className="py-3 px-3 text-dark-300">{formatJam(visit.check_in)}</td>
-                    <td className="py-3 px-3 text-dark-300">{formatJam(visit.check_out)}</td>
+                  <tr key={visit.id} className="bg-white text-slate-800 hover:bg-slate-50 transition">
+                    <td className="py-3 pr-3 font-medium text-slate-900">{visit.user_name}</td>
+                    <td className="py-3 px-3 text-slate-600">{formatJam(visit.check_in)}</td>
+                    <td className="py-3 px-3 text-slate-600">{formatJam(visit.check_out)}</td>
                     <td className="py-3 pl-3">
                       {visit.check_out ? (
-                        <span className="text-xs text-dark-500">Selesai</span>
+                        <span className="text-xs rounded-full bg-emerald-100 text-emerald-700 px-2 py-1">Selesai</span>
                       ) : (
-                        <button onClick={() => checkOut(visit.id)} className="inline-flex items-center gap-1 text-xs text-rose-400 hover:text-rose-300">
+                        <button onClick={() => checkOut(visit.id)} className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-700">
                           <LogOut size={14} /> Checkout
                         </button>
                       )}
@@ -174,10 +174,10 @@ export default function Presensi() {
                   </tr>
                 ))}
                 {!loading && visits.length === 0 && (
-                  <tr><td colSpan="4" className="py-8 text-center text-dark-500">Belum ada pengunjung hari ini</td></tr>
+                  <tr><td colSpan="4" className="py-8 text-center text-slate-500">Belum ada pengunjung hari ini</td></tr>
                 )}
                 {loading && (
-                  <tr><td colSpan="4" className="py-8 text-center text-dark-500">Memuat daftar pengunjung...</td></tr>
+                  <tr><td colSpan="4" className="py-8 text-center text-slate-500">Memuat daftar pengunjung...</td></tr>
                 )}
               </tbody>
             </table>

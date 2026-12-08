@@ -66,41 +66,41 @@ export default function Categories() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-white">Manajemen Kategori</h2>
-          <p className="text-sm text-dark-400">Kelola kategori buku</p>
+          <h2 className="text-2xl font-bold text-slate-900">Manajemen Kategori</h2>
+          <p className="text-sm text-slate-500">Kelola kategori buku</p>
         </div>
-        <button onClick={openCreate} className="btn-primary">
+        <button onClick={openCreate} className="btn-primary bg-[#1E3A8A] hover:bg-blue-800">
           <Plus size={18} /> Tambah Kategori
         </button>
       </div>
 
-      <div className="card overflow-hidden">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden">
         {loading ? <Loading /> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-dark-900/40 border-b">
+              <thead className="bg-slate-100 text-slate-700 border-b border-slate-200">
                 <tr>
-                  <th className="px-4 py-3 text-left font-semibold text-dark-200 w-16">No</th>
-                  <th className="px-4 py-3 text-left font-semibold text-dark-200">Nama Kategori</th>
-                  <th className="px-4 py-3 text-left font-semibold text-dark-200 hidden md:table-cell">Deskripsi</th>
-                  <th className="px-4 py-3 text-center font-semibold text-dark-200">Jumlah Buku</th>
-                  <th className="px-4 py-3 text-center font-semibold text-dark-200 w-32">Aksi</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700 w-16">No</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Nama Kategori</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700 hidden md:table-cell">Deskripsi</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Jumlah Buku</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700 w-32">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-dark-800">
+              <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
                 {categories.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-12 text-center text-dark-500">
+                  <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-500">
                     <Tags size={40} className="mx-auto mb-2 opacity-50" />
                     <p>Belum ada kategori</p>
                   </td></tr>
                 ) : categories.map((cat, i) => (
-                  <tr key={cat.id} className="hover:bg-dark-900/40 transition">
-                    <td className="px-4 py-3 text-dark-400">{i + 1}</td>
+                  <tr key={cat.id} className="bg-white text-slate-800 hover:bg-slate-50 transition">
+                    <td className="px-4 py-3 text-slate-500">{i + 1}</td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-white">{cat.nama_kategori}</p>
-                      <p className="text-xs text-dark-500 font-mono">{cat.slug}</p>
+                      <p className="font-semibold text-slate-900">{cat.nama_kategori}</p>
+                      <p className="text-xs text-slate-500 font-mono">{cat.slug}</p>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell text-xs text-dark-300">{cat.deskripsi || '-'}</td>
+                    <td className="px-4 py-3 hidden md:table-cell text-xs text-slate-600">{cat.deskripsi || '-'}</td>
                     <td className="px-4 py-3 text-center">
                       <span className="badge bg-blue-50 text-blue-700">{cat.books_count}</span>
                     </td>
@@ -124,29 +124,29 @@ export default function Categories() {
 
       {modal.open && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-900/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+          <div className="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-white">
+              <h3 className="text-lg font-bold text-slate-900">
                 {modal.mode === 'edit' ? 'Edit Kategori' : 'Tambah Kategori'}
               </h3>
-              <button onClick={() => setModal({ open: false })} className="text-dark-500 hover:text-dark-300">
+              <button onClick={() => setModal({ open: false })} className="text-slate-500 hover:text-slate-800">
                 <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="label">Nama Kategori *</label>
-                <input type="text" required value={form.nama_kategori} onChange={(e) => setForm({ ...form, nama_kategori: e.target.value })} className="input" />
+                <label className="label text-slate-700">Nama Kategori *</label>
+                <input type="text" required value={form.nama_kategori} onChange={(e) => setForm({ ...form, nama_kategori: e.target.value })} className="input bg-white text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-[#1E3A8A]" />
               </div>
               <div>
-                <label className="label">Deskripsi</label>
-                <textarea rows={3} value={form.deskripsi} onChange={(e) => setForm({ ...form, deskripsi: e.target.value })} className="input" />
+                <label className="label text-slate-700">Deskripsi</label>
+                <textarea rows={3} value={form.deskripsi} onChange={(e) => setForm({ ...form, deskripsi: e.target.value })} className="input bg-white text-slate-900 placeholder:text-slate-500 border-slate-300 focus:ring-2 focus:ring-[#1E3A8A]" />
               </div>
               <div className="flex gap-2 pt-2">
-                <button type="submit" className="btn-primary flex-1">
+                <button type="submit" className="btn-primary bg-[#1E3A8A] hover:bg-blue-800 flex-1">
                   {modal.mode === 'edit' ? 'Update' : 'Simpan'}
                 </button>
-                <button type="button" onClick={() => setModal({ open: false })} className="btn-secondary">Batal</button>
+                <button type="button" onClick={() => setModal({ open: false })} className="btn-secondary bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200">Batal</button>
               </div>
             </form>
           </div>

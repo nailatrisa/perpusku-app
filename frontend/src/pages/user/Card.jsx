@@ -19,18 +19,18 @@ export default function Card() {
   if (!user) return null;
 
   return (
-    <div className="max-w-lg mx-auto space-y-6">
+    <div className="max-w-lg mx-auto space-y-6 bg-slate-50">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-white">Kartu Anggota Digital</h2>
-        <p className="text-sm text-dark-400">Tunjukkan QR Code ini ke pustakawan</p>
+        <h2 className="text-2xl font-bold text-slate-900">Kartu Anggota Digital</h2>
+        <p className="text-sm text-slate-500">Tunjukkan QR Code ini ke pustakawan</p>
       </div>
 
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#0f172a] rounded-2xl shadow-2xl overflow-hidden text-white">
         <div className="p-6">
           <div className="flex justify-between items-start mb-6">
             <div className="flex items-center gap-2">
-              <BookOpen size={26} className="text-coral-500" />
-              <span className="text-xl font-bold">Perpus<span className="text-coral-500">Ku</span></span>
+              <BookOpen size={26} className="text-amber-300" />
+              <span className="text-xl font-bold">Perpus<span className="text-amber-300">Ku</span></span>
             </div>
             <span className="px-2.5 py-1 bg-white/10 backdrop-blur rounded-full text-xs font-semibold uppercase">Kartu Anggota</span>
           </div>
@@ -58,7 +58,7 @@ export default function Card() {
           </div>
 
           <div className="pt-6 flex flex-col items-center">
-            <div className="bg-dark-900/60 p-3 rounded-xl shadow-lg">
+            <div className="bg-white p-3 rounded-xl shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(user.qr_code)}`} alt="QR" className="w-48 h-48" />
             </div>
             <p className="text-xs font-mono text-blue-200 mt-3">{user.qr_code}</p>

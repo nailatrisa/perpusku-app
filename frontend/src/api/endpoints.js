@@ -22,6 +22,13 @@ export const bookApi = {
   create: (data) => api.post('/books', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
   update: (id, data) => api.put(`/books/${id}`, data, { headers: { 'Content-Type': 'multipart/form-data' } }),
   destroy: (id) => api.delete(`/books/${id}`),
+  importExcel: (data) => api.post('/books/import', data),
+};
+
+// ============ RESERVATIONS ============
+export const reservationApi = {
+  list: () => api.get('/reservations'),
+  create: (data) => api.post('/reservations', data),
 };
 
 // ============ VISITS ============
@@ -80,6 +87,7 @@ export const fineApi = {
 export const reportApi = {
   loans: (params) => api.get('/reports/loans', { params }),
   books: () => api.get('/reports/books'),
+  exportBooks: () => api.get('/reports/export/books', { responseType: 'blob' }),
   users: () => api.get('/reports/users'),
   activityLogs: (params) => api.get('/reports/activity-logs', { params }),
 };

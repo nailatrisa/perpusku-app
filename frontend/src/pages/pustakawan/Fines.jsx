@@ -42,8 +42,8 @@ export default function Fines() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Manajemen Denda</h2>
-        <p className="text-sm text-dark-400">Kelola dan konfirmasi pembayaran denda</p>
+        <h2 className="text-2xl font-bold text-slate-900">Manajemen Denda</h2>
+        <p className="text-sm text-slate-500">Kelola dan konfirmasi pembayaran denda</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -57,45 +57,45 @@ export default function Fines() {
         </div>
       </div>
 
-      <form onSubmit={handleSearch} className="card p-4 flex flex-col sm:flex-row gap-3">
+      <form onSubmit={handleSearch} className="bg-white border border-slate-200 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-500" />
+          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
           <input type="text" placeholder="Cari nama anggota..." value={filters.search}
-            onChange={(e) => setFilters({ ...filters, search: e.target.value })} className="input pl-10" />
+            onChange={(e) => setFilters({ ...filters, search: e.target.value })} className="input pl-10 bg-slate-50 border-slate-300 text-slate-900 focus:ring-2 focus:ring-blue-900" />
         </div>
-        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="input sm:w-48">
+        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="input sm:w-48 bg-white border-slate-200 text-slate-900 focus:ring-2 focus:ring-blue-900">
           <option value="">Semua Status</option>
           <option value="belum_bayar">Belum Bayar</option>
           <option value="sudah_bayar">Sudah Bayar</option>
         </select>
-        <button type="submit" className="btn-primary">Filter</button>
+        <button type="submit" className="btn-primary bg-[#1E3A8A] hover:bg-blue-900 text-white">Filter</button>
       </form>
 
-      <div className="card overflow-hidden">
+      <div className="bg-white text-slate-800 border border-slate-200 shadow-sm rounded-xl overflow-hidden">
         {loading ? <Loading /> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-dark-900/40 border-b">
+              <thead className="bg-slate-100 text-slate-600 border-b border-slate-200">
                 <tr>
-                  <th className="px-4 py-3 text-left font-semibold text-dark-200">Anggota</th>
-                  <th className="px-4 py-3 text-left font-semibold text-dark-200 hidden md:table-cell">Buku</th>
-                  <th className="px-4 py-3 text-center font-semibold text-dark-200 hidden lg:table-cell">Tgl Kembali</th>
-                  <th className="px-4 py-3 text-right font-semibold text-dark-200">Denda</th>
-                  <th className="px-4 py-3 text-center font-semibold text-dark-200">Status</th>
-                  <th className="px-4 py-3 text-center font-semibold text-dark-200 w-28">Aksi</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-600">Anggota</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-600 hidden md:table-cell">Buku</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-600 hidden lg:table-cell">Tgl Kembali</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-600">Denda</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-600">Status</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-600 w-28">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-dark-800">
+              <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
                 {fines.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-12 text-center text-dark-500">
+                  <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">
                     <Banknote size={40} className="mx-auto mb-2 opacity-50" />
                     <p>Tidak ada denda</p>
                   </td></tr>
                 ) : fines.map((f) => (
-                  <tr key={f.id} className="hover:bg-dark-900/40">
+                  <tr key={f.id} className="bg-white text-slate-800 hover:bg-slate-50">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-white text-xs">{f.user_name}</p>
-                      <p className="text-xs text-dark-500 font-mono">{f.no_kartu_anggota || '-'}</p>
+                      <p className="font-semibold text-slate-900 text-xs">{f.user_name}</p>
+                      <p className="text-xs text-slate-500 font-mono">{f.no_kartu_anggota || '-'}</p>
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell text-xs">{f.book_judul}</td>
                     <td className="px-4 py-3 text-center hidden lg:table-cell text-xs">
@@ -117,7 +117,7 @@ export default function Fines() {
                           <Check size={14} className="inline" /> Lunas
                         </button>
                       ) : (
-                        <span className="text-xs text-dark-500">{formatTanggalShort(f.tanggal_bayar)}</span>
+                        <span className="text-xs text-slate-500">{formatTanggalShort(f.tanggal_bayar)}</span>
                       )}
                     </td>
                   </tr>

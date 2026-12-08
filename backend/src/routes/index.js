@@ -22,6 +22,8 @@ const reportController = require('../controllers/reportController');
 const activityLogController = require('../controllers/activityLogController');
 const backupController = require('../controllers/backupController');
 const visitController = require('../controllers/visitController');
+const reservationController = require('../controllers/reservationController');
+const uploadExcel = require('../middleware/excelUpload');
 
 const { authenticate } = require('../middleware/auth');
 const { authorize } = require('../middleware/role');
@@ -40,15 +42,21 @@ router.use(authenticate);
 router.get('/auth/me', authController.me);
 router.post('/auth/logout', authController.logout);
 
+// RESERVATIONS
+router.post('/reservations', authorize('masyarakat'), reservationController.store);
+router.get('/reservations', authorize('pustakawan', 'admin'), reservationController.index);
+
 // DASHBOARD
 router.get('/dashboard/admin', authorize('admin'), dashboardController.admin);
 router.get('/dashboard/pustakawan', authorize('pustakawan', 'admin'), dashboardController.pustakawan);
 router.get('/dashboard/user', authorize('masyarakat'), dashboardController.user);
 
 // BOOKS (WRITE)
+router.post('/books/import', authorize('admin'), uploadExcel, bookController.importExcel);
 router.post('/books', authorize('admin'), uploadBook, bookController.store);
 router.put('/books/:id', authorize('admin'), uploadBook, bookController.update);
 router.delete('/books/:id', authorize('admin'), bookController.destroy);
+router.put('/books/:id/lost', authorize('pustakawan', 'admin'), bookController.reportLost);
 
 // VISITS
 router.post('/visits/check-in', authorize('pustakawan', 'admin'), visitController.checkIn);
@@ -92,7 +100,17 @@ router.post('/fines/:id/bayar', authorize('pustakawan', 'admin'), fineController
 // REPORTS
 router.get('/reports/loans', authorize('admin', 'pustakawan'), reportController.loans);
 router.get('/reports/books', authorize('admin', 'pustakawan'), reportController.books);
+router.get('/reports/export/books', authorize('admin'), reportController.exportBooks);
 router.get('/reports/users', authorize('admin'), reportController.users);
 router.get('/reports/activity-logs', authorize('admin'), reportController.activityLogs);
 
+
+// ACTIVITY LOGS (Khusus Admin)
+router.get('/activity-logs', authorize('admin'), activityLogController.index);
+
+// BACKUPS (Khusus Admin)
+router.get('/backups', authorize('admin'), backupController.index);
+router.post('/backups', authorize('admin'), backupController.create);
+router.get('/backups/:filename/download', authorize('admin'), backupController.download);
+router.delete('/backups/:filename', authorize('admin'), backupController.destroy);
 module.exports = router;

@@ -1,6 +1,7 @@
 const db = require('../config/database');
 const { generateKodePinjam, hitungDenda } = require('../utils/helpers');
 const { catat } = require('../utils/activityLog');
+const reservationController = require('./reservationController');
 
 exports.scanUser = async (req, res, next) => {
   try {
@@ -43,53 +44,87 @@ exports.scanBook = async (req, res, next) => {
 
 exports.store = async (req, res, next) => {
   try {
-    const { user_id, book_id, durasi = 7 } = req.body;
+    const { user_id, book_id, durasi = 7, tanggal_pinjam, tanggal_jatuh_tempo } = req.body;
+    
     const user = await db('users').where({ id: user_id }).first();
     const book = await db('books').where({ id: book_id }).first();
+    
     if (!user || !book) return res.status(404).json({ success: false, message: 'User atau buku tidak ditemukan.' });
     if (book.stok_tersedia <= 0) return res.status(400).json({ success: false, message: 'Stok habis.' });
+
     const activeCount = await db('loans').where({ user_id, status: 'dipinjam' }).count('id as c').first();
     if (activeCount.c >= 3) return res.status(400).json({ success: false, message: 'Maksimal 3 buku sedang dipinjam.' });
+
     const sudahAda = await db('loans').where({ user_id, book_id, status: 'dipinjam' }).first();
     if (sudahAda) return res.status(400).json({ success: false, message: 'Buku ini sedang dipinjam user.' });
-    const tglPinjam = new Date();
-    const tglJatuhTempo = new Date();
-    tglJatuhTempo.setDate(tglJatuhTempo.getDate() + parseInt(durasi));
+
+    // Logika Tanggal: Gunakan input manual jika ada, jika tidak gunakan default
+    let tglPinjam, tglJatuhTempo;
+    
+    if (tanggal_pinjam && tanggal_jatuh_tempo) {
+      tglPinjam = new Date(tanggal_pinjam);
+      tglJatuhTempo = new Date(tanggal_jatuh_tempo);
+    } else {
+      tglPinjam = new Date();
+      tglJatuhTempo = new Date();
+      tglJatuhTempo.setDate(tglJatuhTempo.getDate() + parseInt(durasi));
+    }
+
     await db.transaction(async (trx) => {
       await trx('loans').insert({
-        user_id, book_id, kode_pinjam: generateKodePinjam(),
-        tanggal_pinjam: tglPinjam, tanggal_jatuh_tempo: tglJatuhTempo,
-        status: 'dipinjam', petugas_id: req.user.id,
+        user_id, book_id,
+        kode_pinjam: require('../utils/helpers').generateKodePinjam(),
+        tanggal_pinjam: tglPinjam,
+        tanggal_jatuh_tempo: tglJatuhTempo,
+        status: 'dipinjam',
+        petugas_id: req.user.id,
+        approved_by: req.user.id,
+        approved_at: new Date(),
       });
       await trx('books').where({ id: book_id }).decrement('stok_tersedia', 1);
     });
-    await catat(req.user.id, 'pinjam_buku', 'Pinjam: ' + book.judul, req.ip);
+
+    require('../utils/activityLog').catat(req.user.id, 'pinjam_buku', `Pinjam: ${book.judul}`, req.ip);
     res.json({ success: true, message: 'Peminjaman berhasil diproses.' });
   } catch (err) { next(err); }
 };
 
 exports.requestBorrow = async (req, res, next) => {
   try {
-    const { book_id } = req.body;
+    const { book_id, tanggal_pinjam, tanggal_jatuh_tempo, jumlah = 1 } = req.body;
+    
     const book = await db('books').where({ id: book_id }).first();
     if (!book) return res.status(404).json({ success: false, message: 'Buku tidak ditemukan.' });
-    if (book.stok_tersedia <= 0) return res.status(400).json({ success: false, message: 'Stok habis.' });
+    if (book.stok_tersedia < jumlah) return res.status(400).json({ success: false, message: `Stok tidak mencukupi. Tersedia: ${book.stok_tersedia}` });
+
     const activeCount = await db('loans').where({ user_id: req.user.id, status: 'dipinjam' }).count('id as c').first();
-    if (activeCount.c >= 3) return res.status(400).json({ success: false, message: 'Maksimal 3 buku aktif.' });
-    const sudahAda = await db('loans').where({ user_id: req.user.id, book_id, status: 'dipinjam' }).first();
-    if (sudahAda) return res.status(400).json({ success: false, message: 'Buku ini sedang Anda pinjam.' });
-    const pendingAda = await db('loans').where({ user_id: req.user.id, book_id, status: 'pending' }).first();
-    if (pendingAda) return res.status(400).json({ success: false, message: 'Anda sudah mengajukan pinjam buku ini.' });
-    const tglPinjam = new Date();
-    const tglJatuhTempo = new Date();
-    tglJatuhTempo.setDate(tglJatuhTempo.getDate() + 7);
-    await db('loans').insert({
-      user_id: req.user.id, book_id, kode_pinjam: generateKodePinjam(),
-      tanggal_pinjam: tglPinjam, tanggal_jatuh_tempo: tglJatuhTempo,
-      status: 'pending', catatan: 'Menunggu persetujuan petugas',
+    if (activeCount.c + parseInt(jumlah) > 3) return res.status(400).json({ success: false, message: 'Maksimal 3 buku aktif (termasuk pengajuan ini).' });
+
+    const sudahAda = await db('loans').where({ user_id: req.user.id, book_id, status: 'pending' }).first();
+    if (sudahAda) return res.status(400).json({ success: false, message: 'Anda sudah mengajukan buku ini. Tunggu persetujuan.' });
+
+    let tglPinjam = tanggal_pinjam ? new Date(tanggal_pinjam) : new Date();
+    let tglJatuhTempo = tanggal_jatuh_tempo ? new Date(tanggal_jatuh_tempo) : new Date();
+    if (!tanggal_jatuh_tempo) tglJatuhTempo.setDate(tglJatuhTempo.getDate() + 7);
+
+    // Buat pengajuan sebanyak jumlah buku
+    const { generateKodePinjam } = require('../utils/helpers');
+    await db.transaction(async (trx) => {
+      for(let i = 0; i < jumlah; i++) {
+        await trx('loans').insert({
+          user_id: req.user.id, 
+          book_id,
+          kode_pinjam: generateKodePinjam() + '-' + i,
+          tanggal_pinjam: tglPinjam,
+          tanggal_jatuh_tempo: tglJatuhTempo,
+          status: 'pending',
+          catatan: 'Menunggu persetujuan petugas',
+        });
+      }
     });
-    await catat(req.user.id, 'request_pinjam', 'Request: ' + book.judul, req.ip);
-    res.json({ success: true, message: 'Pengajuan dikirim. Tunggu persetujuan petugas.' });
+
+    require('../utils/activityLog').catat(req.user.id, 'request_pinjam', `Request ${jumlah}x ${book.judul}`, req.ip);
+    res.json({ success: true, message: `Berhasil mengajukan ${jumlah} buku. Tunggu persetujuan Pustakawan.` });
   } catch (err) { next(err); }
 };
 
@@ -112,6 +147,7 @@ exports.approve = async (req, res, next) => {
     if (!loan) return res.status(404).json({ success: false, message: 'Peminjaman tidak ditemukan.' });
     if (loan.status !== 'pending') return res.status(400).json({ success: false, message: 'Hanya pending yang bisa disetujui.' });
     const book = await db('books').where({ id: loan.book_id }).first();
+    if (book.status_kondisi === 'hilang' || book.status_kondisi === 'rusak') return res.status(400).json({ success: false, message: 'Kondisi buku tidak memungkinkan untuk dipinjam.' });
     if (book.stok_tersedia <= 0) return res.status(400).json({ success: false, message: 'Stok buku habis.' });
     await db.transaction(async (trx) => {
       await trx('loans').where({ id }).update({
@@ -145,22 +181,51 @@ exports.returnBook = async (req, res, next) => {
   try {
     const { loan_id } = req.body;
     const loan = await db('loans').where({ id: loan_id }).first();
+    
     if (!loan) return res.status(404).json({ success: false, message: 'Peminjaman tidak ditemukan.' });
     if (loan.status === 'dikembalikan') return res.status(400).json({ success: false, message: 'Buku sudah dikembalikan.' });
     if (loan.status === 'pending') return res.status(400).json({ success: false, message: 'Peminjaman belum disetujui.' });
+
+    // Hitung denda menggunakan helper
+    const { hitungDenda } = require('../utils/helpers');
     const denda = hitungDenda(loan.tanggal_jatuh_tempo);
+
     await db.transaction(async (trx) => {
+      // 1. Update status loan
       await trx('loans').where({ id: loan_id }).update({
-        tanggal_kembali: new Date(), status: 'dikembalikan', denda, updated_at: new Date(),
+        tanggal_kembali: new Date(),
+        status: 'dikembalikan',
+        denda: denda,
+        updated_at: new Date(),
       });
+
+      // 2. Kembalikan stok buku
       await trx('books').where({ id: loan.book_id }).increment('stok_tersedia', 1);
+
+      // 3. Catat denda jika ada
       if (denda > 0) {
-        await trx('fines').insert({ loan_id, user_id: loan.user_id, jumlah_denda: denda, status_bayar: 'belum_bayar' });
+        const hasFinesTable = await trx.schema.hasTable('fines');
+        if (hasFinesTable) {
+          await trx('fines').insert({
+            loan_id: loan_id,
+            user_id: loan.user_id,
+            jumlah_denda: denda,
+            status_bayar: 'belum_bayar'
+          });
+        }
       }
     });
-    await catat(req.user.id, 'kembalikan_buku', 'Kembalikan loan #' + loan_id, req.ip);
-    res.json({ success: true, message: 'Buku dikembalikan.', data: { denda } });
-  } catch (err) { next(err); }
+
+    // Catat log aktivitas
+    const { catat } = require('../utils/activityLog');
+    await catat(req.user.id, 'kembalikan_buku', `Kembalikan loan #${loan_id}`, req.ip);
+
+    res.json({ success: true, message: 'Buku berhasil dikembalikan.', data: { denda } });
+
+  } catch (err) { 
+    console.error("Error Return Book:", err);
+    next(err); 
+  }
 };
 
 exports.perpanjang = async (req, res, next) => {

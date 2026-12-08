@@ -82,14 +82,14 @@ export default function PublicCatalog() {
   const hasFilter = params.get('search') || params.get('kategori');
 
   return (
-    <div className="min-h-screen bg-dark-900/40">
+    <div className="min-h-screen bg-slate-50">
       <PublicNavbar />
 
       {/* HEADER */}
-      <section className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-16 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-coral-500/10 rounded-full blur-3xl"></div>
+      <section className="relative bg-[#1E3A8A] text-white py-16 overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-blue-200 hover:text-coral-400 mb-5 transition font-semibold">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-blue-100 hover:text-amber-300 mb-5 transition font-semibold">
             <ArrowLeft size={16} /> Kembali ke Beranda
           </Link>
           <h1 className="text-4xl lg:text-5xl font-extrabold mb-3 font-display">
@@ -104,34 +104,34 @@ export default function PublicCatalog() {
       </section>
 
       {/* FILTER */}
-      <section className="sticky top-16 z-30 glass border-b border-dark-700/60 shadow-soft">
+      <section className="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 lg:px-6 py-4">
           <form onSubmit={handleFilter} className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-500" />
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 placeholder="Cari judul atau penulis..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="input pl-11 py-3"
+                className="input pl-11 py-3 bg-slate-50 border-slate-300 text-slate-900 focus:ring-2 focus:ring-blue-900"
               />
             </div>
             <select
               value={categoryId}
               onChange={(e) => handleCategoryClick(e.target.value)}
-              className="input md:w-56 py-3 font-semibold"
+              className="input md:w-56 py-3 font-semibold bg-white border-slate-200 text-slate-900 focus:ring-2 focus:ring-blue-900"
             >
               <option value=""> Semua Kategori</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>{c.nama_kategori}</option>
               ))}
             </select>
-            <button type="submit" className="btn-primary px-6">
+            <button type="submit" className="btn-primary px-6 bg-[#1E3A8A] hover:bg-blue-900 text-white">
               <SlidersHorizontal size={16} /> Terapkan
             </button>
             {hasFilter && (
-              <button type="button" onClick={handleClearFilter} className="btn-secondary">
+              <button type="button" onClick={handleClearFilter} className="btn-secondary bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">
                 <X size={16} /> Reset
               </button>
             )}
@@ -139,13 +139,13 @@ export default function PublicCatalog() {
 
           {/* Category Pills */}
           {categoryError ? (
-            <p className="mt-3 text-sm text-amber-300">Daftar kategori belum dapat dimuat.</p>
+            <p className="mt-3 text-sm text-amber-700">Daftar kategori belum dapat dimuat.</p>
           ) : categories.length > 0 && (
             <div className="flex gap-2 mt-3 overflow-x-auto pb-1 -mb-1">
               <button
                 onClick={() => handleCategoryClick('')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                  !categoryId ? 'bg-primary-500 text-white shadow-violet' : 'bg-dark-800 text-dark-300 hover:bg-dark-700'
+                  !categoryId ? 'bg-[#1E3A8A] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 Semua
@@ -155,7 +155,7 @@ export default function PublicCatalog() {
                   key={c.id}
                   onClick={() => handleCategoryClick(c.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                    categoryId === c.id.toString() ? 'bg-primary-500 text-white shadow-violet' : 'bg-dark-800 text-dark-300 hover:bg-dark-700'
+                    categoryId === c.id.toString() ? 'bg-[#1E3A8A] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
                   {c.nama_kategori}
@@ -171,10 +171,10 @@ export default function PublicCatalog() {
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           {!loading && (
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-dark-300">
-                Menampilkan <b className="text-primary-300">{books.length}</b> dari{' '}
-                <b className="text-primary-300">{pagination.total}</b> buku
-                {activeCategory && <> di kategori <b className="text-primary-300">{activeCategory.nama_kategori}</b></>}
+              <p className="text-sm text-slate-600">
+                Menampilkan <b className="text-slate-900">{books.length}</b> dari{' '}
+                <b className="text-slate-900">{pagination.total}</b> buku
+                {activeCategory && <> di kategori <b className="text-slate-900">{activeCategory.nama_kategori}</b></>}
               </p>
             </div>
           )}
@@ -182,7 +182,7 @@ export default function PublicCatalog() {
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="bg-dark-900/60 rounded-2xl overflow-hidden shadow-soft">
+                <div key={i} className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
                   <div className="aspect-[3/4] skeleton"></div>
                   <div className="p-4 space-y-2">
                     <div className="h-3 w-16 skeleton rounded"></div>
@@ -193,22 +193,22 @@ export default function PublicCatalog() {
               ))}
             </div>
           ) : loadError ? (
-            <div className="text-center py-16 bg-dark-900/60 rounded-3xl border border-rose-500/20 shadow-soft">
+            <div className="text-center py-16 bg-white rounded-xl border border-rose-200 shadow-sm">
               <BookOpen size={44} className="mx-auto mb-4 text-rose-300" />
-              <p className="text-xl font-bold text-white mb-2 font-display">Katalog belum dapat dimuat</p>
-              <p className="text-sm text-dark-400 mb-6">Pastikan server PerpusKu aktif, lalu coba lagi.</p>
-              <button type="button" onClick={() => fetchData(1)} className="btn-primary">
+              <p className="text-xl font-bold text-slate-900 mb-2 font-display">Katalog belum dapat dimuat</p>
+              <p className="text-sm text-slate-500 mb-6">Pastikan server PerpusKu aktif, lalu coba lagi.</p>
+              <button type="button" onClick={() => fetchData(1)} className="btn-primary bg-[#1E3A8A] hover:bg-blue-900 text-white">
                 <RefreshCw size={16} /> Coba lagi
               </button>
             </div>
           ) : books.length === 0 ? (
-            <div className="text-center py-24 bg-dark-900/60 rounded-3xl shadow-soft">
-              <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-dark-800 flex items-center justify-center">
-                <BookOpen size={48} className="text-dark-500" />
+            <div className="text-center py-24 bg-white border border-slate-200 rounded-xl shadow-sm">
+              <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-slate-100 flex items-center justify-center">
+                <BookOpen size={48} className="text-slate-400" />
               </div>
-              <p className="text-xl font-bold text-white mb-2 font-display">Tidak ada buku ditemukan</p>
-              <p className="text-sm text-dark-400 mb-6">Coba ubah filter atau kata kunci pencarian</p>
-              <button onClick={handleClearFilter} className="btn-primary">
+              <p className="text-xl font-bold text-slate-900 mb-2 font-display">Tidak ada buku ditemukan</p>
+              <p className="text-sm text-slate-500 mb-6">Coba ubah filter atau kata kunci pencarian</p>
+              <button onClick={handleClearFilter} className="btn-primary bg-[#1E3A8A] hover:bg-blue-900 text-white">
                 <X size={16} /> Reset Filter
               </button>
             </div>
@@ -218,7 +218,7 @@ export default function PublicCatalog() {
                 <Link
                   key={b.id}
                   to="/login"
-                  className="group bg-dark-900/60 rounded-2xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 animate-fade-up"
+                  className="group bg-white text-slate-800 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 animate-fade-up"
                   style={{ animationDelay: `${Math.min(i * 0.04, 0.4)}s` }}
                 >
                   <div className="aspect-[3/4] bg-gradient-to-br from-slate-900 to-slate-700 overflow-hidden relative">
@@ -238,18 +238,18 @@ export default function PublicCatalog() {
                       )}
                     </div>
                     <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-all translate-y-3 group-hover:translate-y-0">
-                      <span className="block text-center py-2.5 bg-primary-500 text-white rounded-xl text-xs font-bold">
+                      <span className="block text-center py-2.5 bg-[#1E3A8A] text-white rounded-xl text-xs font-bold">
                         Login untuk Pinjam
                       </span>
                     </div>
                   </div>
                   <div className="p-4">
-                    <span className="badge bg-primary-500/15 text-primary-300 text-xs">{b.kategori}</span>
-                    <h3 className="font-bold text-sm text-white mt-2 line-clamp-2 min-h-[2.5rem] font-display">{b.judul}</h3>
-                    <p className="text-xs text-dark-400 mt-1 truncate">{b.penulis}</p>
-                    <div className="mt-3 pt-3 border-t border-dark-800 flex items-center justify-between">
-                      <span className="text-xs text-dark-500 font-semibold">{b.tahun_terbit || '-'}</span>
-                      <span className="text-xs text-dark-500 font-mono">{b.lokasi_rak || ''}</span>
+                    <span className="badge bg-blue-50 text-blue-700 text-xs">{b.kategori}</span>
+                    <h3 className="font-bold text-sm text-slate-900 mt-2 line-clamp-2 min-h-[2.5rem] font-display">{b.judul}</h3>
+                    <p className="text-xs text-slate-500 mt-1 truncate">{b.penulis}</p>
+                    <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between">
+                      <span className="text-xs text-slate-500 font-semibold">{b.tahun_terbit || '-'}</span>
+                      <span className="text-xs text-slate-500 font-mono">{b.lokasi_rak || ''}</span>
                     </div>
                   </div>
                 </Link>
@@ -262,7 +262,7 @@ export default function PublicCatalog() {
               <button
                 onClick={() => setParams({ ...Object.fromEntries(params), page: pagination.page - 1 })}
                 disabled={pagination.page <= 1}
-                className="px-5 py-2.5 bg-dark-900/60 border border-dark-700 rounded-xl text-sm font-bold disabled:opacity-40 hover:bg-dark-900/40 transition shadow-sm"
+                className="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-bold disabled:opacity-40 hover:bg-slate-50 transition shadow-sm"
               >
                 Prev
               </button>
@@ -272,8 +272,8 @@ export default function PublicCatalog() {
                   onClick={() => setParams({ ...Object.fromEntries(params), page: p })}
                   className={`w-11 h-11 rounded-xl text-sm font-bold transition-all ${
                     p === pagination.page
-                      ? 'bg-slate-900 text-white shadow-lg scale-105'
-                      : 'bg-dark-900/60 border border-dark-700 text-dark-300 hover:bg-dark-900/40 shadow-sm'
+                      ? 'bg-[#1E3A8A] text-white shadow-sm scale-105'
+                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm'
                   }`}
                 >
                   {p}
@@ -282,7 +282,7 @@ export default function PublicCatalog() {
               <button
                 onClick={() => setParams({ ...Object.fromEntries(params), page: pagination.page + 1 })}
                 disabled={pagination.page >= pagination.total_pages}
-                className="px-5 py-2.5 bg-dark-900/60 border border-dark-700 rounded-xl text-sm font-bold disabled:opacity-40 hover:bg-dark-900/40 transition shadow-sm"
+                className="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-bold disabled:opacity-40 hover:bg-slate-50 transition shadow-sm"
               >
                 Next
               </button>

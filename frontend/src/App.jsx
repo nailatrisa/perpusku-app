@@ -20,6 +20,7 @@ import AdminUserForm from './pages/admin/UserForm';
 import AdminReports from './pages/admin/Reports';
 import AdminActivityLogs from './pages/admin/ActivityLogs';
 import AdminBackups from './pages/admin/Backups';
+import PrintLabels from './pages/admin/PrintLabels';
 
 import PustakawanDashboard from './pages/pustakawan/Dashboard';
 import ScanQR from './pages/pustakawan/ScanQR';
@@ -28,6 +29,7 @@ import Loans from './pages/pustakawan/Loans';
 import Fines from './pages/pustakawan/Fines';
 import Persetujuan from './pages/pustakawan/Persetujuan';
 import Pengembalian from './pages/pustakawan/Pengembalian';
+import Reservasi from './pages/pustakawan/Reservasi';
 
 import UserDashboard from './pages/user/Dashboard';
 import Catalog from './pages/user/Catalog';
@@ -62,6 +64,7 @@ export default function App() {
           }>
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="books" element={<AdminBooks />} />
+            <Route path="labels" element={<PrintLabels />} />
             <Route path="books/create" element={<AdminBookForm mode="create" />} />
             <Route path="books/:id" element={<AdminBookForm mode="view" />} />
             <Route path="books/:id/edit" element={<AdminBookForm mode="edit" />} />
@@ -84,6 +87,7 @@ export default function App() {
             <Route path="persetujuan" element={<Persetujuan />} />
             <Route path="loans" element={<Loans />} />
             <Route path="pengembalian" element={<Pengembalian />} />
+            <Route path="reservasi" element={<Reservasi />} />
             <Route path="fines" element={<Fines />} />
           </Route>
 
