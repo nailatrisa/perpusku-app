@@ -75,9 +75,21 @@ Output Directory: dist
 ### 4. Deploy
 Klik Deploy. Tunggu 1-2 menit.
 
+## Deploy Frontend ke Netlify
+
+Konfigurasi build sudah tersedia di `netlify.toml` (base directory `frontend`, publish directory `dist`).
+Backend Express harus di-deploy terpisah; Netlify hanya meng-host frontend statis.
+
+Di Site configuration - Environment variables, atur:
+
+- `VITE_API_URL`: URL publik backend diakhiri `/api`, contoh `https://nama-backend.up.railway.app/api`
+- `VITE_UPLOAD_URL`: URL publik backend diakhiri `/uploads`, contoh `https://nama-backend.up.railway.app/uploads`
+
+Jangan isi URL dengan `localhost`. Setelah mengubah environment variables, jalankan deploy ulang.
+
 ## Update CORS Backend
 
-Setelah frontend ter-deploy, update FRONTEND_URL di Railway Variables dengan URL Vercel.
+Setelah frontend ter-deploy, isi `CLIENT_URL` di environment backend dengan origin frontend, misalnya `https://app-perpusku.netlify.app` (tanpa path atau trailing slash). Jika frontend dan backend belum di-deploy, API tidak dapat diakses dari situs Netlify.
 
 ## Test Production
 

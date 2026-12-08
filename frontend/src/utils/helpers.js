@@ -1,3 +1,5 @@
+import { UPLOAD_BASE_URL } from '../config/urls';
+
 export const formatRupiah = (angka) => {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -45,8 +47,7 @@ export const hitungHariTerlambat = (jatuhTempo) => {
 export const getUploadUrl = (path) => {
   if (!path) return null;
   if (path.startsWith('http')) return path;
-  const uploadUrl = import.meta.env.VITE_UPLOAD_URL || 'http://localhost:3000/uploads';
-  return `${uploadUrl.replace(/\/$/, '')}/${path.replace(/^\/+/, '')}`;
+  return `${UPLOAD_BASE_URL}/${path.replace(/^\/+/, '')}`;
 };
 
 export const handleBookCoverError = (event) => {

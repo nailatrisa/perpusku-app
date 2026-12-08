@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import { BookOpen, History as HistoryIcon, RotateCcw, AlertTriangle, Clock, CheckCircle } from 'lucide-react';
 import { loanApi } from '../../api/endpoints';
-import { formatTanggalJam, formatRupiah, hitungHariTerlambat } from '../../utils/helpers';
+import { formatTanggalJam, formatRupiah, hitungHariTerlambat, getUploadUrl } from '../../utils/helpers';
 import Loading from '../../components/Loading';
 import toast from 'react-hot-toast';
 
@@ -96,7 +96,7 @@ export default function History() {
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-14 rounded bg-gradient-to-br from-[#1E3A8A] to-blue-900 overflow-hidden flex-shrink-0 flex items-center justify-center">
                             {l.cover ? (
-                              <img src={l.cover.startsWith('http') ? l.cover : `http://localhost:3000/uploads/${l.cover}`} alt="" className="w-full h-full object-cover" />
+                              <img src={getUploadUrl(l.cover)} alt="" className="w-full h-full object-cover" />
                             ) : (
                               <BookOpen size={16} className="text-white" />
                             )}

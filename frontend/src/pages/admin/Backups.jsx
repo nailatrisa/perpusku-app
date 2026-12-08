@@ -2,6 +2,7 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import { Database, Download, Trash2, Plus, AlertCircle, HardDrive, Clock, FileText } from 'lucide-react';
 import api from '../../api/axios';
+import { API_BASE_URL } from '../../config/urls';
 import { formatTanggalJam } from '../../utils/helpers';
 import Loading from '../../components/Loading';
 import toast from 'react-hot-toast';
@@ -41,7 +42,7 @@ export default function Backups() {
 
   const handleDownload = (filename) => {
     const token = localStorage.getItem('token');
-    const url = `http://localhost:3000/api/backups/${filename}/download?token=${token}`;
+    const url = `${API_BASE_URL.replace(/\/+$/, '')}/backups/${encodeURIComponent(filename)}/download?token=${encodeURIComponent(token)}`;
     window.open(url, '_blank');
     toast.success('Backup diunduh');
   };

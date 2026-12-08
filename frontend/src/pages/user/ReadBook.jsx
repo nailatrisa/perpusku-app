@@ -5,6 +5,7 @@ import { ArrowLeft, AlertCircle } from 'lucide-react';
 import { bookApi } from '../../api/endpoints';
 import Loading from '../../components/Loading';
 import toast from 'react-hot-toast';
+import { getUploadUrl } from '../../utils/helpers';
 
 export default function ReadBook() {
   const { id } = useParams();
@@ -21,8 +22,7 @@ export default function ReadBook() {
   if (loading) return <Loading />;
   if (!book) return <div className="text-center text-slate-700 mt-10">Buku tidak ditemukan</div>;
 
-  // Perbaikan URL: Hanya tambahkan 'uploads/' saja, karena di database sudah ada 'books/'
-  const pdfUrl = book.file_pdf ? `http://localhost:3000/uploads/${book.file_pdf}` : null;
+  const pdfUrl = getUploadUrl(book.file_pdf);
 
   return (
     <div className="max-w-5xl mx-auto space-y-4 bg-slate-50">
