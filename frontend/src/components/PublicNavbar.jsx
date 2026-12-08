@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BookOpen, LogIn, UserPlus, LayoutDashboard, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';

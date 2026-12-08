@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, Tags, X } from 'lucide-react';
 import { categoryApi } from '../../api/endpoints';

@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Clock, ListChecks } from 'lucide-react';
 import { reservationApi } from '../../api/endpoints';

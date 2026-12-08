@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Printer } from 'lucide-react';
 import QRCode from 'react-qr-code';

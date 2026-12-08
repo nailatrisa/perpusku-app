@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { FileText, Download, BookOpen, Users, HandHelping, Filter, Search, ChevronRight } from 'lucide-react';
 import { reportApi } from '../../api/endpoints';

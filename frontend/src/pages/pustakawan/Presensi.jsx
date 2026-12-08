@@ -1,3 +1,4 @@
+import React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, LogOut, Power, QrCode, UserCheck } from 'lucide-react';
 import { Html5Qrcode } from 'html5-qrcode';

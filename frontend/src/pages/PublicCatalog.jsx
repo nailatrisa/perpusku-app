@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, BookOpen, Filter, ArrowLeft, X, SlidersHorizontal, Grid3x3, List, RefreshCw } from 'lucide-react';

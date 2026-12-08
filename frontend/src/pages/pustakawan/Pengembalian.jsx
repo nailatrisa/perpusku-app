@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Search, RotateCcw, CheckCircle, Banknote, Info } from 'lucide-react';
 import { loanApi } from '../../api/endpoints';

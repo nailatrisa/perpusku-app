@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Search, Banknote, Check } from 'lucide-react';
 import { fineApi } from '../../api/endpoints';

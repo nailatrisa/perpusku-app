@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { BookOpen, History as HistoryIcon, RotateCcw, AlertTriangle, Clock, CheckCircle } from 'lucide-react';
 import { loanApi } from '../../api/endpoints';

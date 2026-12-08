@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Users, Tags, Star, TrendingUp, ChevronRight, Sparkles, Clock, Search, Shield, Leaf, Zap } from 'lucide-react';

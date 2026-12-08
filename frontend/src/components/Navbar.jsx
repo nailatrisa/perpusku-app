@@ -1,3 +1,4 @@
+import React from 'react';
 import { Menu, Bell, Search, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getInitials } from '../utils/helpers';

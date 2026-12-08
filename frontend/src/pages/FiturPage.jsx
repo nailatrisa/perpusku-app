@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { QrCode, Search, Shield, Zap, Users, TrendingUp, ArrowLeft, ArrowRight } from 'lucide-react';
 import PublicNavbar from '../components/PublicNavbar';
