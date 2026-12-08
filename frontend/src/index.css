@@ -38,6 +38,7 @@
     @apply block text-sm font-semibold text-slate-700 mb-1.5;
   }
   .sidebar-link {
+    @apply gap-3;
     @apply flex items-center px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition mx-2;
   }
   .sidebar-link.active {
