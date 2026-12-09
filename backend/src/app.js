@@ -9,20 +9,17 @@ const { errorHandler, notFound } = require('./middleware/errorHandler');
 
 const app = express();
 
-// ============ CORS CONFIGURATION ============
-// Mengizinkan localhost dan domain Netlify
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'https://app-perpusku.netlify.app'
-];
-
+// ============ CORS CONFIGURATION (SANGAT PERMISIF) ============
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin) return callback(null, true); // Izinkan Postman/curl
-    if (allowedOrigins.indexOf(origin) !== -1 || origin.includes('railway.app')) {
+    // Izinkan request tanpa origin (seperti Postman, server-to-server)
+    if (!origin) return callback(null, true);
+    
+    // Izinkan semua domain netlify, railway, dan localhost
+    if (origin.includes('netlify.app') || origin.includes('localhost') || origin.includes('railway.app')) {
       callback(null, true);
     } else {
+      console.log('Diblokir CORS untuk origin:', origin);
       callback(new Error('Origin tidak diizinkan oleh kebijakan CORS.'));
     }
   },
