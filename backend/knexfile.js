@@ -10,7 +10,6 @@ module.exports = {
       password: process.env.DB_PASSWORD || '',
       database: process.env.DB_NAME || 'library',
       charset: 'utf8mb4',
-      timezone: '+07:00',
     },
     pool: { min: 2, max: 10 },
     migrations: { directory: './migrations', tableName: 'knex_migrations' },
@@ -19,13 +18,13 @@ module.exports = {
   production: {
     client: 'mysql2',
     connection: {
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT),
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
+      // KITA PAKSA BACA VARIABEL BAWAAN RAILWAY
+      host: process.env.MYSQLHOST || process.env.DB_HOST,
+      port: parseInt(process.env.MYSQLPORT || process.env.DB_PORT),
+      user: process.env.MYSQLUSER || process.env.DB_USER,
+      password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD,
+      database: process.env.MYSQLDATABASE || process.env.DB_NAME,
       charset: 'utf8mb4',
-      timezone: '+07:00',
     },
     pool: { min: 2, max: 10 },
     migrations: { directory: './migrations', tableName: 'knex_migrations' },
