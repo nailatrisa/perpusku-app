@@ -10,7 +10,7 @@ const { errorHandler, notFound } = require('./middleware/errorHandler');
 const app = express();
 
 // ============ CORS CONFIGURATION ============
-// Mengizinkan localhost dan domain Netlify Anda
+// Mengizinkan localhost dan domain Netlify
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
@@ -19,9 +19,7 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: function (origin, callback) {
-    // Izinkan request tanpa origin (seperti Postman atau mobile app)
-    if (!origin) return callback(null, true);
-    
+    if (!origin) return callback(null, true); // Izinkan Postman/curl
     if (allowedOrigins.indexOf(origin) !== -1 || origin.includes('railway.app')) {
       callback(null, true);
     } else {
